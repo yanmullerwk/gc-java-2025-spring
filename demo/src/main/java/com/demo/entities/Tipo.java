@@ -1,0 +1,24 @@
+package com.demo.entities;
+
+import jakarta.persistence.*;
+
+import java.util.Set;
+
+@Entity
+public class Tipo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Enumerated(EnumType.STRING)
+    private NomeTipo nome;
+
+    private Set<Pokemon> pokemons;
+
+    enum NomeTipo{
+        AGUA,
+        ELETRICO,
+        FOGO,
+        VENENO,
+    }
+}
